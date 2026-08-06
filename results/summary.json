@@ -1,0 +1,556 @@
+{
+  "dataset": {
+    "n_total": 18928,
+    "n_metallic": 18193,
+    "n_gapped": 735,
+    "frac_gapped": 0.03883136094674556,
+    "n_in_solar_window": 216,
+    "gap_max": 7.0,
+    "gap_mean_gapped": 1.8236054421768706,
+    "n_missing_values": 0,
+    "n_unique_A": 52,
+    "n_unique_B": 52,
+    "e_form_min": -0.64,
+    "e_form_max": 5.16,
+    "name": "castelli_perovskites",
+    "site_assignment_agreement": 0.9727387996618766
+  },
+  "site_blind_floor": {
+    "n_swapped_pairs": 9282,
+    "n_rows_in_pairs": 18564,
+    "n_pairs_differing": 657,
+    "n_pairs_differing_gt_1eV": 405,
+    "max_pair_gap_difference_eV": 7.0,
+    "irreducible_rmse_eV": 0.3079567244699138
+  },
+  "features": {
+    "n_total": 269,
+    "groups": {
+      "magpie": 132,
+      "site_resolved": 110,
+      "physical": 25,
+      "magpie+physical": 157,
+      "site+physical": 135,
+      "all": 267
+    },
+    "charge_balanced_fraction": 0.5828930684699916,
+    "shannon_exact_A_fraction": 0.06482459847844463,
+    "shannon_exact_B_fraction": 0.6280114116652579,
+    "physical_feature_names": [
+      "goldschmidt_t",
+      "octahedral_factor",
+      "tau_bartel",
+      "r_A",
+      "r_B",
+      "r_X",
+      "r_A_over_r_B",
+      "ox_A",
+      "ox_B",
+      "chi_A_pauling",
+      "chi_B_pauling",
+      "chi_X_pauling",
+      "dchi_A_X",
+      "dchi_B_X",
+      "dchi_A_B",
+      "chi_A_mulliken",
+      "chi_B_mulliken",
+      "chi_X_mulliken",
+      "chi_geometric_mean",
+      "butler_ginley_midgap_nhe",
+      "charge_balanced",
+      "frac_F",
+      "frac_N",
+      "frac_O",
+      "frac_S"
+    ]
+  },
+  "charge_balance_effect": {
+    "p_semiconducting_if_balanced": 0.060454998640442306,
+    "p_semiconducting_if_unbalanced": 0.008613046231792274,
+    "enrichment": 7.019003150974882
+  },
+  "best_regressor": {
+    "feature_set": "all",
+    "n_features": 267,
+    "model": "gradient_boosting",
+    "all_n": 3786,
+    "all_mae": 0.06365443234686169,
+    "all_rmse": 0.21577710603539824,
+    "all_r2": 0.7555193826285365,
+    "gapped_n": 147,
+    "gapped_mae": 0.6419352530713247,
+    "gapped_rmse": 0.8900620176599972,
+    "gapped_r2": 0.6107472999133037,
+    "metallic_n": 3639,
+    "metallic_mae": 0.04029436621701941,
+    "metallic_rmse": 0.12821337811150446,
+    "metallic_r2": NaN
+  },
+  "best_classifier": {
+    "feature_set": "all",
+    "n_features": 267,
+    "model": "gradient_boosting",
+    "n": 3786,
+    "positive_rate": 0.03882725832012678,
+    "roc_auc": 0.9789805452271593,
+    "pr_auc": 0.8889756204252486,
+    "pr_auc_lift": 22.89565781585028,
+    "balanced_accuracy": 0.8733252575556192
+  },
+  "cv": {
+    "model": "gradient_boosting",
+    "feature_set": "all",
+    "folds": 5,
+    "all_rmse_mean": 0.22994242339590998,
+    "all_rmse_std": 0.014704387760500232,
+    "gapped_mae_mean": 0.6917722235741541,
+    "gapped_mae_std": 0.0316537741101708,
+    "gapped_r2_mean": 0.6137097430579372,
+    "gapped_r2_std": 0.05052596701822901
+  },
+  "final_test": {
+    "all_n": 3786,
+    "all_mae": 0.06365443234686169,
+    "all_rmse": 0.21577710603539824,
+    "all_r2": 0.7555193826285365,
+    "gapped_n": 147,
+    "gapped_mae": 0.6419352530713247,
+    "gapped_rmse": 0.8900620176599972,
+    "gapped_r2": 0.6107472999133037,
+    "metallic_n": 3639,
+    "metallic_mae": 0.04029436621701941,
+    "metallic_rmse": 0.12821337811150446,
+    "metallic_r2": NaN
+  },
+  "oof_metrics": {
+    "all_n": 18928,
+    "all_mae": 0.06244334438608631,
+    "all_rmse": 0.21090365007383388,
+    "all_r2": 0.7894904714077599,
+    "gapped_n": 735,
+    "gapped_mae": 0.6310482548447436,
+    "gapped_rmse": 0.8537354729072351,
+    "gapped_r2": 0.6753443590624723,
+    "metallic_n": 18193,
+    "metallic_mae": 0.039471618492219814,
+    "metallic_rmse": 0.12973486192023045,
+    "metallic_r2": NaN
+  },
+  "surrogate_screening_holdout": {
+    "n_test": 3786,
+    "n_true_candidates": 2,
+    "n_predicted_candidates": 3,
+    "true_positives": 2,
+    "false_positives": 1,
+    "false_negatives": 0,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8
+  },
+  "surrogate_screening_oof": {
+    "n_test": 18928,
+    "n_true_candidates": 11,
+    "n_predicted_candidates": 25,
+    "true_positives": 11,
+    "false_positives": 14,
+    "false_negatives": 0,
+    "precision": 0.44,
+    "recall": 1.0,
+    "f1": 0.6111111111111112
+  },
+  "importance": {
+    "top20": [
+      "site_dAB_NdUnfilled",
+      "MagpieData_mean_NUnfilled",
+      "MagpieData_mean_MendeleevNumber",
+      "site_dBX_NpUnfilled",
+      "charge_balanced",
+      "MagpieData_avg_dev_NUnfilled",
+      "MagpieData_mean_Column",
+      "site_dAB_Column",
+      "MagpieData_avg_dev_Column",
+      "site_dAB_MendeleevNumber",
+      "site_dBX_GSbandgap",
+      "site_dBX_GSvolume_pa",
+      "site_dAB_NUnfilled",
+      "MagpieData_mean_SpaceGroupNumber",
+      "r_B",
+      "ox_A",
+      "MagpieData_mean_NdValence",
+      "MagpieData_avg_dev_AtomicWeight",
+      "MagpieData_mean_Electronegativity",
+      "MagpieData_mean_NValence"
+    ],
+    "n_physical_in_top20": 3,
+    "top10": [
+      {
+        "feature": "site_dAB_NdUnfilled",
+        "importance_mean": 0.09210189293889769
+      },
+      {
+        "feature": "MagpieData_mean_NUnfilled",
+        "importance_mean": 0.07367214298291955
+      },
+      {
+        "feature": "MagpieData_mean_MendeleevNumber",
+        "importance_mean": 0.03750628631801373
+      },
+      {
+        "feature": "site_dBX_NpUnfilled",
+        "importance_mean": 0.02987083993660856
+      },
+      {
+        "feature": "charge_balanced",
+        "importance_mean": 0.0262698186300405
+      },
+      {
+        "feature": "MagpieData_avg_dev_NUnfilled",
+        "importance_mean": 0.025371887656277514
+      },
+      {
+        "feature": "MagpieData_mean_Column",
+        "importance_mean": 0.023601901743264674
+      },
+      {
+        "feature": "site_dAB_Column",
+        "importance_mean": 0.014449145976404298
+      },
+      {
+        "feature": "MagpieData_avg_dev_Column",
+        "importance_mean": 0.013253028702236316
+      },
+      {
+        "feature": "site_dAB_MendeleevNumber",
+        "importance_mean": 0.010886617362211661
+      }
+    ],
+    "by_group": [
+      {
+        "group": "magpie",
+        "n_features": 132,
+        "baseline_mae": 0.05403292833245289,
+        "permuted_mae_mean": 0.2156506515231555,
+        "importance_mean": 0.1616177231907026,
+        "importance_std": 0.0017073598780424366
+      },
+      {
+        "group": "site_resolved",
+        "n_features": 110,
+        "baseline_mae": 0.05403292833245289,
+        "permuted_mae_mean": 0.21076244937489,
+        "importance_mean": 0.1567295210424371,
+        "importance_std": 0.003471285734444268
+      },
+      {
+        "group": "physical",
+        "n_features": 25,
+        "baseline_mae": 0.05403292833245289,
+        "permuted_mae_mean": 0.11783140517696777,
+        "importance_mean": 0.06379847684451488,
+        "importance_std": 0.0017547636294154173
+      }
+    ]
+  },
+  "uncertainty": {
+    "ensemble_90pct_coverage": 0.9907554146856841,
+    "ensemble_mean_interval_width_eV": 0.37117582889979794,
+    "ensemble_nominal": 0.9,
+    "mean_overconfidence_ratio": 1.9085071110487584,
+    "corr_std_vs_abserr": 0.7374163326566125,
+    "quantile_fullspace_degenerate": {
+      "n": 3786,
+      "fraction_zero_width": 1.0,
+      "mean_width": 0.0,
+      "max_width": 0.0,
+      "is_fully_degenerate": true
+    },
+    "quantile_fullspace_coverage_all": 0.9611727416798732,
+    "quantile_fullspace_coverage_gapped": 0.0,
+    "quantile_gapped_only_coverage": 0.9115646258503401,
+    "quantile_gapped_only_mean_width_eV": 2.8327656930481733,
+    "quantile_gapped_only_n": 147
+  },
+  "active_learning": {
+    "n_seeds": 5,
+    "n_rounds": 20,
+    "pool_size": 6000,
+    "seed_size": 100,
+    "batch_size": 100,
+    "target": "gap in [1.5, 3.0] eV",
+    "n_targets_in_full_space": 216,
+    "final": [
+      {
+        "strategy": "greedy",
+        "final_rmse_mean": 0.3347082732544398,
+        "final_rmse_std": 0.0017601426426251052,
+        "rmse_delta_vs_random_mean": -0.08118489747215647,
+        "rmse_delta_vs_random_std": 0.021204147045753415,
+        "rmse_wins_vs_random": 5,
+        "final_targets_mean": 49.8,
+        "final_targets_std": 0.4472135954999579,
+        "targets_delta_vs_random_mean": 25.2,
+        "targets_wins_vs_random": 5,
+        "n_seeds": 5
+      },
+      {
+        "strategy": "random",
+        "final_rmse_mean": 0.4158931707265962,
+        "final_rmse_std": 0.022409447681491258,
+        "rmse_delta_vs_random_mean": 0.0,
+        "rmse_delta_vs_random_std": 0.0,
+        "rmse_wins_vs_random": 0,
+        "final_targets_mean": 24.6,
+        "final_targets_std": 2.9664793948382653,
+        "targets_delta_vs_random_mean": 0.0,
+        "targets_wins_vs_random": 0,
+        "n_seeds": 5
+      },
+      {
+        "strategy": "ucb",
+        "final_rmse_mean": 0.33310076898318675,
+        "final_rmse_std": 0.0028245581091666835,
+        "rmse_delta_vs_random_mean": -0.08279240174340952,
+        "rmse_delta_vs_random_std": 0.024462787694233653,
+        "rmse_wins_vs_random": 5,
+        "final_targets_mean": 49.6,
+        "final_targets_std": 0.8944271909999159,
+        "targets_delta_vs_random_mean": 25.0,
+        "targets_wins_vs_random": 5,
+        "n_seeds": 5
+      },
+      {
+        "strategy": "uncertainty",
+        "final_rmse_mean": 0.331162210254451,
+        "final_rmse_std": 0.004638781186931947,
+        "rmse_delta_vs_random_mean": -0.08473096047214536,
+        "rmse_delta_vs_random_std": 0.02200515139785953,
+        "rmse_wins_vs_random": 5,
+        "final_targets_mean": 50.2,
+        "final_targets_std": 0.8366600265340756,
+        "targets_delta_vs_random_mean": 25.6,
+        "targets_wins_vs_random": 5,
+        "n_seeds": 5
+      }
+    ]
+  },
+  "screening": {
+    "funnel": [
+      {
+        "stage": "all cubic perovskites",
+        "n_remaining": 18928
+      },
+      {
+        "stage": "non-metallic (gap > 0)",
+        "n_remaining": 735
+      },
+      {
+        "stage": "gap >= 1.5 eV",
+        "n_remaining": 355
+      },
+      {
+        "stage": "gap <= 3.0 eV",
+        "n_remaining": 216
+      },
+      {
+        "stage": "CBM above H+/H2",
+        "n_remaining": 68
+      },
+      {
+        "stage": "VBM below O2/H2O",
+        "n_remaining": 68
+      },
+      {
+        "stage": "e_form <= 0.20 eV/atom",
+        "n_remaining": 11
+      }
+    ],
+    "n_shortlist": 11,
+    "n_shortlist_strict_margin": 8,
+    "n_known_in_shortlist": 4,
+    "known_in_shortlist": [
+      "SrTaO2N",
+      "CaTaO2N",
+      "LaTiO2N",
+      "BaTaO2N"
+    ],
+    "shortlist": [
+      {
+        "rank": 1,
+        "formula": "SrSnO3",
+        "gap gllbsc": 2.9,
+        "cbm_nhe": -0.7211136441648596,
+        "vbm_nhe": 2.1688863558351414,
+        "e_form": 0.0,
+        "headroom_h2_v": 0.7211136441648596,
+        "headroom_o2_v": 0.9388863558351415,
+        "min_headroom_v": 0.7211136441648596,
+        "A_site": "Sr",
+        "B_site": "Sn",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 2,
+        "formula": "CaSnO3",
+        "gap gllbsc": 3.0,
+        "cbm_nhe": -0.6967352890308933,
+        "vbm_nhe": 2.343264710969107,
+        "e_form": 0.16,
+        "headroom_h2_v": 0.6967352890308933,
+        "headroom_o2_v": 1.1132647109691072,
+        "min_headroom_v": 0.6967352890308933,
+        "A_site": "Ca",
+        "B_site": "Sn",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 3,
+        "formula": "CsNbO3",
+        "gap gllbsc": 2.9,
+        "cbm_nhe": -0.6920405989580738,
+        "vbm_nhe": 2.177959401041927,
+        "e_form": 0.18,
+        "headroom_h2_v": 0.6920405989580738,
+        "headroom_o2_v": 0.9479594010419272,
+        "min_headroom_v": 0.6920405989580738,
+        "A_site": "Cs",
+        "B_site": "Nb",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 4,
+        "formula": "SrTaO2N",
+        "gap gllbsc": 2.1,
+        "cbm_nhe": -0.4358897130474846,
+        "vbm_nhe": 1.7141102869525167,
+        "e_form": 0.0,
+        "headroom_h2_v": 0.4358897130474846,
+        "headroom_o2_v": 0.4841102869525167,
+        "min_headroom_v": 0.4358897130474846,
+        "A_site": "Sr",
+        "B_site": "Ta",
+        "known_photocatalyst": true,
+        "literature_note": "Visible-light oxynitride photocatalyst (~2.1 eV)"
+      },
+      {
+        "rank": 5,
+        "formula": "CaTaO2N",
+        "gap gllbsc": 2.2,
+        "cbm_nhe": -0.37314286288859666,
+        "vbm_nhe": 1.8468571371114022,
+        "e_form": 0.08,
+        "headroom_h2_v": 0.37314286288859666,
+        "headroom_o2_v": 0.6168571371114022,
+        "min_headroom_v": 0.37314286288859666,
+        "A_site": "Ca",
+        "B_site": "Ta",
+        "known_photocatalyst": true,
+        "literature_note": "Visible-light oxynitride photocatalyst (~2.4 eV)"
+      },
+      {
+        "rank": 6,
+        "formula": "LaTiO2N",
+        "gap gllbsc": 2.5,
+        "cbm_nhe": -0.35668268533832403,
+        "vbm_nhe": 2.1333173146616753,
+        "e_form": 0.06,
+        "headroom_h2_v": 0.35668268533832403,
+        "headroom_o2_v": 0.9033173146616753,
+        "min_headroom_v": 0.35668268533832403,
+        "A_site": "La",
+        "B_site": "Ti",
+        "known_photocatalyst": true,
+        "literature_note": "Visible-light oxynitride, H2 and O2 evolution (Kasahara et al., J. Phys. Chem. A 106, 6750, 2002)"
+      },
+      {
+        "rank": 7,
+        "formula": "BaInO2F",
+        "gap gllbsc": 2.6,
+        "cbm_nhe": -0.2684870184322321,
+        "vbm_nhe": 2.3315129815677684,
+        "e_form": 0.1,
+        "headroom_h2_v": 0.2684870184322321,
+        "headroom_o2_v": 1.1015129815677684,
+        "min_headroom_v": 0.2684870184322321,
+        "A_site": "Ba",
+        "B_site": "In",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 8,
+        "formula": "BaSnO3",
+        "gap gllbsc": 2.5,
+        "cbm_nhe": -0.23482965461142147,
+        "vbm_nhe": 2.305170345388577,
+        "e_form": -0.08,
+        "headroom_h2_v": 0.23482965461142147,
+        "headroom_o2_v": 1.0751703453885768,
+        "min_headroom_v": 0.23482965461142147,
+        "A_site": "Ba",
+        "B_site": "Sn",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 9,
+        "formula": "CaGeO3",
+        "gap gllbsc": 2.1,
+        "cbm_nhe": -0.13526208554582908,
+        "vbm_nhe": 1.9247379144541723,
+        "e_form": 0.16,
+        "headroom_h2_v": 0.13526208554582908,
+        "headroom_o2_v": 0.6947379144541723,
+        "min_headroom_v": 0.13526208554582908,
+        "A_site": "Ca",
+        "B_site": "Ge",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      },
+      {
+        "rank": 10,
+        "formula": "BaTaO2N",
+        "gap gllbsc": 2.0,
+        "cbm_nhe": -0.07971610569884202,
+        "vbm_nhe": 1.9702838943011587,
+        "e_form": -0.02,
+        "headroom_h2_v": 0.07971610569884202,
+        "headroom_o2_v": 0.7402838943011587,
+        "min_headroom_v": 0.07971610569884202,
+        "A_site": "Ba",
+        "B_site": "Ta",
+        "known_photocatalyst": true,
+        "literature_note": "Visible-light oxynitride, ~1.9 eV, overall water splitting with cocatalysts (Higashi et al., JACS 143, 3395, 2021)"
+      },
+      {
+        "rank": 11,
+        "formula": "YTaON2",
+        "gap gllbsc": 2.3,
+        "cbm_nhe": -0.052832418824073635,
+        "vbm_nhe": 2.2471675811759253,
+        "e_form": 0.14,
+        "headroom_h2_v": 0.052832418824073635,
+        "headroom_o2_v": 1.0171675811759253,
+        "min_headroom_v": 0.052832418824073635,
+        "A_site": "Y",
+        "B_site": "Ta",
+        "known_photocatalyst": false,
+        "literature_note": ""
+      }
+    ],
+    "n_literature_in_dataset": 15,
+    "n_literature_straddling": 11,
+    "n_literature_passing": 4
+  },
+  "runtime_seconds": 593.3302955627441,
+  "versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1",
+    "matminer": "0.9.3",
+    "matplotlib": "3.9.4"
+  },
+  "python": "3.9.25"
+}

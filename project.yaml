@@ -1,0 +1,39 @@
+project_id: perovskite-photocatalyst-ml
+status: active
+owner: brook
+
+description: >
+  Machine-learning screening of 18,928 cubic ABX3 perovskites for photocatalytic
+  water splitting, using the public Castelli et al. (2012) GLLB-SC dataset.
+  Re-implementation of a 2023 Cambridge research-workshop project: physically
+  motivated feature engineering, band-gap regression with uncertainty
+  quantification, an active-learning acquisition study, and band-edge screening
+  against the water redox window.
+
+repository:
+  provider: personal-git
+  default_branch: main
+
+data:
+  cache_location: Brook/DataCache/perovskite-photocatalyst-ml
+  source: matminer castelli_perovskites (18,928 entries)
+  source_doi: 10.1039/C2EE22341D
+  raw_committed: false
+  notes: >
+    Raw dataset (~5 MB gzipped JSON) downloads on first run into DataCache/ and
+    is git-ignored. Derived tables in results/ are small and are committed so the
+    README can be verified without re-running the pipeline.
+
+commands:
+  setup: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+  run: PYTHONPATH=src .venv/bin/python scripts/run_all.py
+  test: PYTHONPATH=src .venv/bin/python -m pytest tests/ -q
+  export: PYTHONPATH=src .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/perovskite_photocatalyst_screening.ipynb
+
+environment:
+  python: ">=3.9,<3.13"
+  validated_on:
+    - CPython 3.9.25 (Linux x86_64) -- full pipeline and test suite
+  notes: >
+    Code is Python 3.9 compatible: no PEP 604 unions evaluated at runtime, no
+    match statements, no 3.10+ standard library.

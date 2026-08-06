@@ -1,0 +1,16 @@
+formula,in_dataset,gap_eV,cbm_V_vs_NHE,vbm_V_vs_NHE,e_form,gap_in_window,straddles,passes_all,note
+AgNbO3,True,3.0,0.05487967702893837,3.0048796770289403,0.2,True,False,False,Visible-light-responsive niobate photocatalyst
+BaTaO2N,True,2.0,-0.07971610569884202,1.9702838943011587,-0.02,True,True,True,"Visible-light oxynitride, ~1.9 eV, overall water splitting with cocatalysts (Higashi et al., JACS 143, 3395, 2021)"
+BaTiO3,True,4.0,-1.2207663889646438,2.819233611035356,-0.26,False,True,False,Ferroelectric titanate studied for photocatalytic water splitting
+BaZrO3,True,6.2,-2.2542896743450425,3.9657103256549577,-0.28,False,True,False,"Wide-gap zirconate, UV water splitting"
+BiFeO3,True,0.0,1.4559060811495161,1.4559060811495161,0.52,False,False,False,Visible-light multiferroic studied for photocatalysis
+CaTaO2N,True,2.2,-0.37314286288859666,1.8468571371114022,0.08,True,True,True,Visible-light oxynitride photocatalyst (~2.4 eV)
+CaTiO3,True,4.3,-1.5585405589324042,2.7514594410675937,-0.12,False,True,False,Titanate perovskite photocatalyst (UV)
+KTaO3,True,4.4,-1.326302461480866,3.0736975385191343,-0.64,False,True,False,"UV-active tantalate photocatalyst (Kudo & Miseki, Chem. Soc. Rev. 38, 253, 2009)"
+LaFeO3,True,0.0,1.1034939900559602,1.1034939900559602,0.14,False,False,False,"Visible-light ferrite, H2 evolution"
+LaTaON2,True,1.8,0.13685091917537662,1.9368509191753773,-0.02,True,False,False,Narrow-gap oxynitride (~2.0 eV) photocatalyst
+LaTiO2N,True,2.5,-0.35668268533832403,2.1333173146616753,0.06,True,True,True,"Visible-light oxynitride, H2 and O2 evolution (Kasahara et al., J. Phys. Chem. A 106, 6750, 2002)"
+NaTaO3,True,4.6,-1.2496158887940423,3.3503841112059565,-0.58,False,True,False,"La-doped NaTaO3, among the most active UV overall water-splitting oxides (Kato, Asakura & Kudo, JACS 125, 3082, 2003)"
+SrTaO2N,True,2.1,-0.4358897130474846,1.7141102869525167,0.0,True,True,True,Visible-light oxynitride photocatalyst (~2.1 eV)
+SrTiO3,True,4.1,-1.5386364893934195,2.5413635106065806,-0.24,False,True,False,"Archetypal UV water-splitting photocatalyst; Al-doped SrTiO3 reaches near-unity quantum efficiency (Takata et al., Nature 581, 411, 2020)"
+SrZrO3,True,6.5,-2.6703706880303275,3.7796293119696722,-0.18,False,True,False,Wide-gap zirconate photocatalyst

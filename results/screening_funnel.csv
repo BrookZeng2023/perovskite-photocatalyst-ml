@@ -1,0 +1,8 @@
+stage,n_remaining
+all cubic perovskites,18928
+non-metallic (gap > 0),735
+gap >= 1.5 eV,355
+gap <= 3.0 eV,216
+CBM above H+/H2,68
+VBM below O2/H2O,68
+e_form <= 0.20 eV/atom,11

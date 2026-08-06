@@ -1,0 +1,25 @@
+# Pinned to the versions this project was actually run and validated against.
+# Python 3.9 compatible (the reference environment is CPython 3.9.6 on macOS;
+# the full pipeline was executed and validated on CPython 3.9.25 / Linux).
+#
+# Note: numpy is held below 2.1 and scipy below 1.14 because those are the last
+# releases supporting Python 3.9. pymatgen 2024.8.9 is likewise the last release
+# that installs cleanly on 3.9.
+
+matminer==0.9.3
+pymatgen==2024.8.9
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+matplotlib==3.9.4
+pyarrow==21.0.0
+
+# Notebook execution (make notebook)
+jupyter==1.1.1
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel==6.31.0
+
+# Tests
+pytest==8.4.2
