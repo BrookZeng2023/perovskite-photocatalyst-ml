@@ -17,6 +17,12 @@ their contributions can be ablated against each other:
                      * geometric-mean Mulliken electronegativity, i.e. the
                        Butler-Ginley descriptor of absolute band-edge position
 
+Carrying the tolerance factor and the octahedral factor as explicit descriptors,
+rather than leaving that geometry to be inferred from composition statistics,
+follows Kieslich, Sun and Cheetham (Chem. Sci. 6 (2015) 3430), who extend the
+tolerance-factor approach to organic-inorganic perovskites and use the resulting
+t-mu map to enumerate candidate compositions.
+
 The scientific question of this repository -- taken from the original 2023
 workshop project -- is whether family (2) adds anything on top of family (1).
 The answer is reported honestly in the README either way.
@@ -185,7 +191,13 @@ def goldschmidt_tolerance_factor(r_a: float, r_b: float, r_x: float) -> float:
 
 
 def octahedral_factor(r_b: float, r_x: float) -> float:
-    """mu = r_B / r_X. Below ~0.414 the BX6 octahedron is geometrically unstable."""
+    """mu = r_B / r_X. Below ~0.414 the BX6 octahedron is geometrically unstable.
+
+    Paired with the Goldschmidt factor it gives the t-mu structure map used to
+    screen candidate perovskite compositions.
+
+    Reference: G. Kieslich, S. Sun, A. K. Cheetham, Chem. Sci. 6 (2015) 3430.
+    """
     if r_x <= 0:
         return float("nan")
     return r_b / r_x

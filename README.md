@@ -161,6 +161,13 @@ Five feature families, so the win can be attributed rather than just observed. T
 properties, but evaluated separately on the A site, B site and anion sublattice —
 which removes the site-blindness handicap without adding any physics.
 
+The `physical` family carries the Goldschmidt tolerance factor and the octahedral
+factor as explicit descriptors rather than leaving crystal chemistry to be inferred
+from composition statistics. That choice follows Kieslich, Sun and Cheetham
+(*Chem. Sci.* **6**, 3430, 2015), who extend the tolerance-factor approach to
+organic–inorganic perovskites and use the resulting t–μ map to enumerate candidate
+compositions — the same move this repository is testing against generic descriptors.
+
 Gradient boosting, single stratified held-out test set:
 
 | features | n | RMSE (all) | MAE (semiconductors) | R² (semiconductors) |
@@ -252,6 +259,13 @@ Fixed non-acquirable test set; identical seed pool across strategies per repeat;
 5 independent seeds; mean ± s.d. Discovery target is "gap inside 1.5–3.0 eV"
 (216 materials, 1.1% base rate) — the full 4-criterion shortlist is too rare (0.06%)
 for a pool this size to give anything but noise, which is why it is not used.
+
+The surrogate is a random forest rather than a Gaussian process. That follows
+Liang *et al.* (*npj Comput. Mater.* **7**, 188, 2021), who benchmarked Bayesian
+optimisation across five experimental materials-science domains and found random
+forests competitive with anisotropic-kernel GPs, both beating the commonly used
+isotropic-kernel GP — without the distributional assumptions, and with less initial
+hyperparameter tuning to get wrong.
 
 | strategy | final test RMSE | Δ vs random | seeds won | targets found |
 |---|---|---|---|---|
@@ -443,3 +457,16 @@ Descriptors and methods used here: Goldschmidt (*Naturwissenschaften* **14**, 47
 955, 1986); Ward *et al.* Magpie (*npj Comput. Mater.* **2**, 16028, 2016);
 Bartel *et al.* τ (*Sci. Adv.* **5**, eaav0693, 2019); Ward *et al.* matminer
 (*Comput. Mater. Sci.* **152**, 60, 2018).
+
+Two methodological choices are taken from specific prior work rather than from
+convention, and are cited where they are made:
+
+- **Tolerance and octahedral factors as explicit descriptors** — G. Kieslich,
+  S. Sun, A. K. Cheetham, *An extended Tolerance Factor approach for
+  organic–inorganic perovskites*, **Chem. Sci.** 6 (2015) 3430.
+  [doi:10.1039/C5SC00961H](https://doi.org/10.1039/C5SC00961H)
+- **A random forest, not a Gaussian process, as the active-learning surrogate** —
+  Q. Liang, A. E. Gongora, Z. Ren, A. Tiihonen, Z. Liu, S. Sun *et al.*,
+  *Benchmarking the performance of Bayesian optimization across multiple
+  experimental materials science domains*, **npj Comput. Mater.** 7 (2021) 188.
+  [doi:10.1038/s41524-021-00656-9](https://doi.org/10.1038/s41524-021-00656-9)

@@ -37,6 +37,18 @@ The gap is also the physically right quantity for this loop: it is the
 expensive DFT observable being emulated, whereas the band edges follow cheaply
 from it once the composition is known (Butler-Ginley).
 
+Choice of surrogate
+-------------------
+The surrogate is a random forest rather than a Gaussian process. Liang et al.
+benchmarked Bayesian optimisation across five experimental materials-science
+domains and found random forests competitive with anisotropic-kernel GPs, both
+beating the commonly used isotropic-kernel GP -- and a forest carries no
+distributional assumptions, costs less per refit, and needs less initial
+hyperparameter tuning, which matters when the loop refits it many times.
+
+Reference: Q. Liang, A. E. Gongora, Z. Ren, A. Tiihonen, Z. Liu, S. Sun et al.,
+npj Comput. Mater. 7 (2021) 188.
+
 Strategies
 ----------
 ``random``       uniform sampling (the honest baseline)
@@ -65,7 +77,10 @@ STRATEGIES = ("random", "uncertainty", "greedy", "ucb")
 
 
 def _make_al_forest(seed: int, n_estimators: int = 100) -> Pipeline:
-    """A deliberately smaller forest: the AL loop refits it many times."""
+    """A deliberately smaller forest: the AL loop refits it many times.
+
+    Forest rather than GP, after Liang et al., npj Comput. Mater. 7 (2021) 188.
+    """
     return Pipeline(
         [
             ("impute", SimpleImputer(strategy="median")),
